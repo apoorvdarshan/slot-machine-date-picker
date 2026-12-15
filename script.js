@@ -411,3 +411,58 @@ document.querySelectorAll('select').forEach(select => {
     select.addEventListener('focus', () => playBeep(1000, 30));
     select.addEventListener('blur', () => playBeep(800, 30));
 });
+
+// Public visitor count from visits.apoorvdarshan.com, shown in the footer.
+// Runs only on the deployed site and counts this browser at most once a day
+// (UTC); if the count can't be loaded, nothing is shown.
+const VISITS_URL = 'https://visits.apoorvdarshan.com/v1/slot-machine-date-picker';
+const VISIT_DAY_KEY = 'visit-day';
+
+function isDeployedSite() {
+    return location.protocol === 'https:' && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+}
+
+function loadVisits(onCount, onFail) {
+    const today = new Date().toISOString().slice(0, 10);
+    let counted;
+    try {
+        counted = localStorage.getItem(VISIT_DAY_KEY) === today;
+    } catch {
+        // Storage blocked: only read the count, so this browser can't inflate it.
+        counted = true;
+    }
+    fetch(VISITS_URL, {
+        method: counted ? 'GET' : 'POST',
+        headers: { Accept: 'application/json' }
+    })
+        .then(response => (response.ok ? response.json() : null))
+        .then(data => {
+            if (!data || !Number.isFinite(data.visits) || data.visits <= 0) {
+                onFail();
+                return;
+            }
+            try {
+                localStorage.setItem(VISIT_DAY_KEY, today);
+            } catch {
+                // Storage blocked: still show the count.
+            }
+            onCount(data.visits);
+        })
+        .catch(onFail);
+}
+
+function formatVisits(n) {
+    return new Intl.NumberFormat('en-US').format(n) + (n === 1 ? ' visitor' : ' visitors');
+}
+
+const visitCount = document.getElementById('visitCount');
+if (visitCount && isDeployedSite()) {
+    // Hold the count's (still empty) line while it loads, so the footer
+    // doesn't grow and shift the page when the number arrives.
+    visitCount.hidden = false;
+    loadVisits(visits => {
+        visitCount.textContent = formatVisits(visits);
+    }, () => {
+        visitCount.hidden = true;
+    });
+}

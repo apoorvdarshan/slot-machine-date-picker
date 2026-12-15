@@ -334,6 +334,17 @@ button:disabled {
     transform: scale(0.95);
 }
 
+/* Visitor count under the social links, filled in by script.js. Its line is
+   kept while the count loads, so the footer doesn't grow when it arrives. */
+.visit-count {
+    min-height: 1.2em;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: #666;
+    text-transform: uppercase;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .box {
@@ -390,6 +401,11 @@ button:disabled {
     .social-links a {
         font-size: 18px;
     }
+
+    .visit-count {
+        margin-top: 8px;
+        font-size: 11px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -445,5 +461,10 @@ button:disabled {
 
     .social-links a {
         font-size: 16px;
+    }
+
+    .visit-count {
+        margin-top: 6px;
+        font-size: 10px;
     }
 }
