@@ -1,59 +1,52 @@
 # Slot Machine Date Picker
 
-A retro 90s-style registration form featuring a unique slot machine interface for selecting birth dates. Built for Bad UI Battle with a nostalgic HTML aesthetic.
+You pick the month and year. A slot machine picks the day. Missed your birthday by one digit? Spin again.
+
+[**Try the live demo**](https://slot-machine-date-picker.apoorvdarshan.com) · A ’90s-style registration form built for Bad UI Battle.
 
 <div align="center">
-  <img src="assets/thumbnail.png" alt="Slot Machine Date Picker Screenshot" style="width: 500px;">
+  <a href="https://slot-machine-date-picker.apoorvdarshan.com">
+    <img src="assets/thumbnail.png" alt="Retro registration form with two slot machine reels for the day of birth" width="500">
+  </a>
 </div>
 
-## 🎰 Live Demo
+## Try for a leap day
 
-**[View Live Demo](https://slot-machine-date-picker.apoorvdarshan.com)**
+1. Enter a made-up name, select a gender, and choose **February 2000**.
+2. Press **spin** and watch the two reels stop a beat apart.
+3. Press **submit** to see the birthday you landed on, or spin again. **Try again** resets the form after submission.
 
-## Features
+The catch: you could spin forever. The picker checks the month alone, so even in a leap year, February ends on the 28th.
 
-- 🎲 Slot machine interface for day selection
-- 🔊 Retro sound effects using Web Audio API
-- 📱 Fully responsive design
-- ⚡ Asset preloading with progress bar
-- 🎨 Classic 90s HTML aesthetic
+| Month selected when you spin | Possible days |
+| --- | --- |
+| February | 01–28 |
+| April, June, September, November | 01–30 |
+| All other months | 01–31 |
 
-## How It Works
+Changing the month keeps the last spin, so spin again if you switch to a shorter month. The age shown is simply the current year minus the selected year.
 
-1. Enter your name and select gender
-2. Choose month and year from dropdowns
-3. **Spin the slot machine** to randomly select your birth day
-4. Submit to see your age with fun messages for edge cases
+**Use fictional details.** The form shows results in your browser and logs the entries to the developer console. It doesn't create an account. The live site also has a separate visitor counter.
 
-## Technologies Used
+## Run locally
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Web Audio API
-- Font Awesome Icons
-
-## Installation
-
-1. Clone the repository:
-```bash
+```sh
 git clone https://github.com/apoorvdarshan/slot-machine-date-picker.git
-```
-
-2. Navigate to the project directory:
-```bash
 cd slot-machine-date-picker
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-3. Open `index.html` in your browser or use a local server.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). You can also open `index.html` directly. No build step or package install is required.
 
-## Assets
+## Behind the reels
 
-The project includes custom number images (0-9) and a slot machine background. All assets are preloaded on page load for smooth user experience.
+- [HTML](index.html) and [responsive CSS](styles.css) give the form its ’90s look. Font Awesome icons load from cdnjs.
+- [Vanilla JavaScript](script.js) preloads the machine background and ten digit images behind a progress bar. It picks the day before the animation starts, then slows each reel to a stop with `requestAnimationFrame`.
+- The Web Audio API generates the clicks and victory chime with square waves.
 
 ## License
 
-This project is open source and available for anyone to use.
+[MIT](LICENSE) © 2025 Apoorv Darshan
 
 ---
 
