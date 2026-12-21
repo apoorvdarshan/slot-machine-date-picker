@@ -416,7 +416,7 @@ document.querySelectorAll('select').forEach(select => {
 // Runs only on the deployed site and counts this browser at most once a day
 // (UTC); if the count can't be loaded, nothing is shown.
 const VISITS_URL = 'https://visits.apoorvdarshan.com/v1/slot-machine-date-picker';
-const VISIT_DAY_KEY = 'visit-day';
+const VISIT_DAY_KEY = 'slot-machine-date-picker:visit-day';
 
 function isDeployedSite() {
     return location.protocol === 'https:' && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
