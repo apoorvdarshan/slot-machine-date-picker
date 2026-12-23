@@ -8,7 +8,7 @@ A retro 90s-style registration form featuring a unique slot machine interface fo
 
 ## 🎰 Live Demo
 
-**[View Live Demo](https://apoorvdarshan.github.io/slot-machine-date-picker/)**
+**[View Live Demo](https://slot-machine-date-picker.apoorvdarshan.com/)**
 
 ## Features
 
